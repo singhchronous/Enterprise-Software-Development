@@ -39,7 +39,7 @@ faculty-salary-erp/
 │       └── util/             Months, IndianMoney
 ├── frontend/                 React app (port 5173)
 │   └── src/  api/ auth/ pages/ salary/ admin/
-└── docs/                     DB design PDF, demo & viva guide
+└── docs/                     database design PDF
 ```
 
 ## Run it

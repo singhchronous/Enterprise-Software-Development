@@ -18,3 +18,6 @@ frontend/.env.local
 *.bak
 slip.pdf
 .env.sh
+
+# personal demo notes, not for the repo
+docs/DEMO_AND_VIVA_GUIDE.md
