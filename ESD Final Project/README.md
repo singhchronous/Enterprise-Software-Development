@@ -40,7 +40,7 @@ ESD Final Project/
 │   └── src/test/             integration tests (H2) and unit tests
 ├── frontend/                 React app (port 5173)
 │   └── src/  api/ auth/ pages/ salary/ admin/
-└── docs/                     database design PDF
+└── docs/                     database design PDF; report/ project report (PDF and Word)
 ```
 
 ## Run it
