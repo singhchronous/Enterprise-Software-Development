@@ -24,7 +24,7 @@ The role comes from the database (`employees.role`), never from Google.
 ## Folder layout
 
 ```
-ESD Final Project/
+ESD-Final-Project/
 ├── database/                 create_salary_tables.sql, alter_salary_tables.sql, insert_salary_data.sql
 ├── backend/                  Spring Boot app (port 8080)
 │   ├── src/main/java/com/academicerp/salary/
