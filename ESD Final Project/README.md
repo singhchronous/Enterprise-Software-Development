@@ -24,19 +24,20 @@ The role comes from the database (`employees.role`), never from Google.
 ## Folder layout
 
 ```
-faculty-salary-erp/
+ESD Final Project/
 ├── database/                 create_salary_tables.sql, alter_salary_tables.sql, insert_salary_data.sql
 ├── backend/                  Spring Boot app (port 8080)
-│   └── src/main/java/com/academicerp/salary/
-│       ├── controller/       AuthController, UserController, MySalaryController, AdminSalaryController
-│       ├── service/          EmployeeService, SalaryService, SalarySlipService (PDF)
-│       ├── repository/       EmployeeRepository, EmployeeSalaryRepository
-│       ├── entity/           Department, Employee, EmployeeSalary, Role
-│       ├── dto/              request/response records
-│       ├── security/         SecurityConfig, JwtConfig, TokenService, GoogleTokenVerifier, TokenDenylist, 401/403 handlers
-│       ├── exception/        ApiError, ApiException, GlobalExceptionHandler
-│       ├── config/           AppProperties (app.* settings)
-│       └── util/             Months, IndianMoney
+│   ├── src/main/java/com/academicerp/salary/
+│   │   ├── controller/       AuthController, UserController, MySalaryController, AdminSalaryController
+│   │   ├── service/          EmployeeService, SalaryService, SalarySlipService (PDF)
+│   │   ├── repository/       EmployeeRepository, EmployeeSalaryRepository
+│   │   ├── entity/           Department, Employee, EmployeeSalary, Role
+│   │   ├── dto/              request/response records
+│   │   ├── security/         SecurityConfig, JwtConfig, TokenService, GoogleTokenVerifier, TokenDenylist, 401/403 handlers
+│   │   ├── exception/        ApiError, ApiException, GlobalExceptionHandler
+│   │   ├── config/           AppProperties (app.* settings)
+│   │   └── util/             Months, IndianMoney
+│   └── src/test/             integration tests (H2) and unit tests
 ├── frontend/                 React app (port 5173)
 │   └── src/  api/ auth/ pages/ salary/ admin/
 └── docs/                     database design PDF
@@ -121,6 +122,15 @@ Request body for POST/PUT:
 ```
 
 Net pay is never sent: the server computes `basicPay + allowances − deductions` (and the database checks it).
+
+## Automated tests
+
+```bash
+cd backend
+mvn test        # 53 tests: Tests run: 53, Failures: 0, Errors: 0
+```
+
+The integration tests start the whole application on an in-memory H2 database (MySQL mode) and call the real API through MockMvc with real tokens: login and roles (401/403), the faculty salary pages, and every admin create / edit / delete rule and error (400/404/409/415). They do not need MySQL or Google.
 
 ## Testing without Google (optional)
 
